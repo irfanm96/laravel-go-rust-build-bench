@@ -26,4 +26,25 @@ Each build compiles the application and builds the frontend (`npm ci`, `npm run 
 
 Each case runs three times; the report shows every run and the median.
 
-Results and the report follow when the runs are done.
+## Results
+
+Report: https://irfanm96.github.io/laravel-go-rust-build-bench/
+
+Every run, with each deployment step's time, is in [`docs/results.json`](docs/results.json).
+`python3 docs/build.py` builds the report from it.
+
+Medians, build step in seconds (* one run):
+
+| Build | t3.small | m8g.medium | t3.large | t3.xlarge | CodeBuild x86_64 | CodeBuild arm64 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Go, cold | 126 | 100 | 122 | 71 | 88* | 81* |
+| Go, warm | 14 | 10 | 7 | 9 | 45 | 45 |
+| Go, small change | 16 | 9 | 10 | 9 | 51 | 50 |
+| Rust, cold | 633 | 494 | 604 | 321 | 252* | 238* |
+| Rust, warm | 616 | 488 | 595 | 318 | 107 | 106 |
+| Rust, small change | 618 | 489 | 616 | 318 | 110 | 117 |
+
+- Rust built faster on CodeBuild in every case. On the servers the compiled output was not kept between
+  deployments, so a warm build took as long as a cold one.
+- Go built faster on the servers once anything was cached; a CodeBuild build always included sending the code,
+  starting a builder and copying the result back.
