@@ -7,3 +7,4 @@ pub const APP_NAME: &str = "rust";
 pub fn framework() -> String {
     format!("Laravel for Rust {}", laravel::VERSION)
 }
+// build change: t3-small 1
