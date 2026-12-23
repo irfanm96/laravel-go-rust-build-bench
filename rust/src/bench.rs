@@ -8,3 +8,4 @@ pub fn framework() -> String {
     format!("Laravel for Rust {}", laravel::VERSION)
 }
 // build change: t3-small 1
+// build change: t3-small 2
