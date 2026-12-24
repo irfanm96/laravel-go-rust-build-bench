@@ -102,8 +102,9 @@ def findings():
         f"{ratio(min(rust_server), max(rust_hosted))} to {ratio(max(rust_server), min(rust_hosted))} as long. "
         f"A cold build took {round(m('m8g.medium', 'hosted', 'rust', 'cold'))}–{round(m('t3.small', 'hosted', 'rust', 'cold'))} s on CodeBuild "
         f"and {round(m('t3.xlarge', 'server', 'rust', 'cold'))} s on the fastest server, the t3.xlarge.",
-        "<b>On the servers, Rust took as long warm as cold.</b> The compiled output was not kept between deployments, only the downloaded "
-        "packages, so every build compiled all dependencies again. The CodeBuild builds used a compile cache kept between builds: "
+        "<b>On the servers, Rust took as long warm as cold.</b> By default the compiled output was not kept between deployments, only the "
+        "downloaded packages, so every build compiled all dependencies again. A follow-up with a compile cache on the server is "
+        "<a href=\"#cache\">below</a>. The CodeBuild builds used a compile cache kept between builds: "
         "after the first build, about 349 of 351 compile steps came from it.",
         f"<b>Go built faster on the servers once anything was cached.</b> Warm builds and small changes took {round(min(go_server))}–{round(max(go_server))} s "
         f"on the servers and {round(min(go_hosted))}–{round(max(go_hosted))} s on CodeBuild. A CodeBuild build always included sending the code, "
@@ -119,6 +120,43 @@ def findings():
         "build on the t3.large took 654 s against 582 and 595 s.",
     ]
     return '<ul class="notes">' + "".join(f"<li>{i}</li>" for i in items) + "</ul>"
+
+
+def cache():
+    rs = [r for r in RUNS if r["where"] == "server-cache"]
+    if not rs:
+        return ""
+    head = ["Build", "Server, no cache", "Server, compile cache", "CodeBuild x86_64"]
+    rows = []
+    for case, cname, _ in CASES:
+        off, on, hosted = (runs("t3.small", w, "rust", case) for w in ("server", "server-cache", "hosted"))
+        rows.append([f"Rust, {cname.lower()}"] + [f"{round(median(x))}{'*' if len(x) == 1 else ''}" if x else "–" for x in (off, on, hosted)])
+    warm_on, warm_off = median(runs("t3.small", "server-cache", "rust", "warm")), median(runs("t3.small", "server", "rust", "warm"))
+    crate_on = [r["app_crate_seconds"] for r in rs if r["case"] != "cold"]
+    crate_off = [r["app_crate_seconds"] for r in RUNS if r["where"] == "server" and r["server"] == "t3.small" and r["language"] == "rust"]
+    kept = sorted({r["rust_compile_cache"] for r in rs if r.get("rust_compile_cache")})
+    detail = "".join(
+        f"<tr><th scope=row>{c.capitalize()} · run {r['run']}</th><td class=num>{r['commit']}</td><td class=num>{r['started'][11:16]}</td>"
+        f"<td class=num>{r['build_seconds']}</td><td class=num>{r['app_crate_seconds']}</td><td class=num>{r['deployment_seconds']}</td></tr>"
+        for c, _, _ in CASES for r in runs("t3.small", "server-cache", "rust", c))
+    return f"""<section id="cache"><h2>Follow-up: Rust with a compile cache on the server</h2>
+<p class="sub">After the first runs, the deployment tool added an optional compile cache for Rust server builds: Cargo's <code>target</code>
+folder is kept between deployments, up to a size limit (5 GB by default). Measured on 24 December 2026 on a new t3.small, same
+region and same commit, with the cache on; cold runs 2 and 3 used new applications with the cache on.</p>
+{table(head, rows, "Rust, t3.small, build step in seconds. Median of 3 runs; * one run. The first two columns come from different t3.small servers on different days.")}
+<ul class="notes">
+<li><b>Warm builds and small changes took {round(warm_on)} s instead of {round(warm_off)} s</b>, {warm_off / warm_on:.1f}× faster, and still slower
+than CodeBuild. Cold builds did not change: there was nothing to reuse yet.</li>
+<li><b>What is left is the application's own crate.</b> With the cache, Cargo compiled only that crate; it took {min(crate_on)}–{max(crate_on)} s
+({min(crate_off)}–{max(crate_off)} s in the runs without the cache). Its release profile sets <code>lto = "thin"</code> and
+<code>codegen-units = 1</code>, so that crate is compiled on one CPU thread and optimised together with its dependencies when it is linked, on
+every build. A project with the default release profile would likely gain more from the cache; this was not measured.</li>
+<li>After each build the log reported the cache size: {", ".join(k.replace(" kept for the next build", "") for k in kept)}.</li>
+<li>One more cold run was stopped by the deployment tool itself ("Deployment worker stopped unexpectedly") during its build step;
+it was repeated on another new application. The stopped run is not counted.</li>
+</ul>
+<details><summary>Every run with the compile cache</summary>{table(["Run", "Commit", "Started (UTC)", "Build step, s", "Application crate, s", "Deployment, s"], [], "") .replace("<tbody></tbody>", "<tbody>" + detail + "</tbody>")}</details>
+</section>"""
 
 
 def charts():
@@ -196,10 +234,10 @@ def main():
         ("Build on CodeBuild", "AWS CodeBuild, for the server's architecture: x86_64 for the t3 servers, arm64 for the m8g.medium"),
         ("Cases", "Cold, warm, small change; 3 runs each"),
         ("Runs", f"{len(RUNS)}, all succeeded"),
-        ("Where and when", "AWS us-east-1, 23 December 2026"),
+        ("Where and when", "AWS us-east-1, 23 December 2026; the compile-cache follow-up on 24 December"),
     ]
     nav = "".join(f'<a href="#{h}">{n}</a>' for h, n in [("summary", "Summary"), ("cold", "Cold"), ("warm", "Warm"), ("change", "Small change"),
-                                                        ("parts", "What a build includes"), ("method", "How it was measured"), ("runs", "Every run")])
+                                                        ("cache", "Rust compile cache"), ("parts", "What a build includes"), ("method", "How it was measured"), ("runs", "Every run")])
     body = f"""<main class="in"><header><h1>Build times: Laravel for Go and Laravel for Rust, on the server and on AWS CodeBuild</h1>
 <p class="lede">How long one deployment's build step took when the application was compiled on the server it runs on, and when it was
 compiled on AWS CodeBuild and the result copied to the server. Same applications, same commits, one deployment at a time per server.</p>
@@ -209,6 +247,7 @@ compiled on AWS CodeBuild and the result copied to the server. Same applications
 the result to the server. Shorter is better.</p>{summary()}</section>
 <section><h2>Findings</h2>{findings()}</section>
 {charts()}
+{cache()}
 <section id="parts"><h2>What a build includes</h2><p class="sub">The build step split into its parts, and the whole deployment
 (fetching the code, the build, putting the release in place, restarting and the health check).</p>{parts()}</section>
 <section id="method"><h2>How it was measured</h2><ul class="notes">

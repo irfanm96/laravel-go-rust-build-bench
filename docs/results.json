@@ -597,7 +597,8 @@
     "health": 2
    },
    "frontend_seconds": 3,
-   "compile_seconds": 486
+   "compile_seconds": 486,
+   "app_crate_seconds": 141
   },
   {
    "server": "m8g.medium",
@@ -621,7 +622,8 @@
     "health": 2
    },
    "frontend_seconds": 3,
-   "compile_seconds": 489
+   "compile_seconds": 489,
+   "app_crate_seconds": 142
   },
   {
    "server": "m8g.medium",
@@ -645,7 +647,8 @@
     "health": 2
    },
    "frontend_seconds": 3,
-   "compile_seconds": 485
+   "compile_seconds": 485,
+   "app_crate_seconds": 142
   },
   {
    "server": "m8g.medium",
@@ -669,7 +672,8 @@
     "health": 3
    },
    "frontend_seconds": 4,
-   "compile_seconds": 489
+   "compile_seconds": 489,
+   "app_crate_seconds": 142
   },
   {
    "server": "m8g.medium",
@@ -693,7 +697,8 @@
     "health": 2
    },
    "frontend_seconds": 4,
-   "compile_seconds": 490
+   "compile_seconds": 490,
+   "app_crate_seconds": 143
   },
   {
    "server": "m8g.medium",
@@ -717,7 +722,8 @@
     "health": 2
    },
    "frontend_seconds": 4,
-   "compile_seconds": 490
+   "compile_seconds": 490,
+   "app_crate_seconds": 142
   },
   {
    "server": "m8g.medium",
@@ -741,7 +747,8 @@
     "health": 2
    },
    "frontend_seconds": 3,
-   "compile_seconds": 485
+   "compile_seconds": 485,
+   "app_crate_seconds": 141
   },
   {
    "server": "m8g.medium",
@@ -765,7 +772,8 @@
     "health": 2
    },
    "frontend_seconds": 3,
-   "compile_seconds": 484
+   "compile_seconds": 484,
+   "app_crate_seconds": 141
   },
   {
    "server": "m8g.medium",
@@ -789,7 +797,8 @@
     "health": 3
    },
    "frontend_seconds": 3,
-   "compile_seconds": 487
+   "compile_seconds": 487,
+   "app_crate_seconds": 142
   },
   {
    "server": "t3.large",
@@ -1029,7 +1038,8 @@
     "health": 3
    },
    "frontend_seconds": 6,
-   "compile_seconds": 611
+   "compile_seconds": 611,
+   "app_crate_seconds": 213
   },
   {
    "server": "t3.large",
@@ -1053,7 +1063,8 @@
     "health": 3
    },
    "frontend_seconds": 5,
-   "compile_seconds": 611
+   "compile_seconds": 611,
+   "app_crate_seconds": 209
   },
   {
    "server": "t3.large",
@@ -1077,7 +1088,8 @@
     "health": 2
    },
    "frontend_seconds": 4,
-   "compile_seconds": 594
+   "compile_seconds": 594,
+   "app_crate_seconds": 207
   },
   {
    "server": "t3.large",
@@ -1101,7 +1113,8 @@
     "health": 2
    },
    "frontend_seconds": 5,
-   "compile_seconds": 589
+   "compile_seconds": 589,
+   "app_crate_seconds": 202
   },
   {
    "server": "t3.large",
@@ -1125,7 +1138,8 @@
     "health": 3
    },
    "frontend_seconds": 5,
-   "compile_seconds": 599
+   "compile_seconds": 599,
+   "app_crate_seconds": 208
   },
   {
    "server": "t3.large",
@@ -1149,7 +1163,8 @@
     "health": 2
    },
    "frontend_seconds": 5,
-   "compile_seconds": 599
+   "compile_seconds": 599,
+   "app_crate_seconds": 207
   },
   {
    "server": "t3.large",
@@ -1173,7 +1188,8 @@
     "health": 3
    },
    "frontend_seconds": 4,
-   "compile_seconds": 578
+   "compile_seconds": 578,
+   "app_crate_seconds": 202
   },
   {
    "server": "t3.large",
@@ -1197,7 +1213,8 @@
     "health": 3
    },
    "frontend_seconds": 4,
-   "compile_seconds": 591
+   "compile_seconds": 591,
+   "app_crate_seconds": 209
   },
   {
    "server": "t3.large",
@@ -1221,7 +1238,242 @@
     "health": 3
    },
    "frontend_seconds": 5,
-   "compile_seconds": 649
+   "compile_seconds": 649,
+   "app_crate_seconds": 256
+  },
+  {
+   "server": "t3.small",
+   "language": "rust",
+   "where": "server-cache",
+   "case": "change",
+   "run": 1,
+   "commit": "a3b046601af0",
+   "status": "succeeded",
+   "started": "2026-12-24T13:32:07+00:00",
+   "build_seconds": 183,
+   "deployment_seconds": 198,
+   "steps_seconds": {
+    "prepare": 4,
+    "runtime": 0,
+    "fetch": 1,
+    "build": 183,
+    "assemble": 2,
+    "configure": 0,
+    "activate": 3,
+    "health": 3
+   },
+   "frontend_seconds": 6,
+   "compile_seconds": 177,
+   "app_crate_seconds": 175,
+   "rust_compile_cache": "1020 MB kept for the next build (limit 5 GB)"
+  },
+  {
+   "server": "t3.small",
+   "language": "rust",
+   "where": "server-cache",
+   "case": "change",
+   "run": 2,
+   "commit": "7714d9096e2a",
+   "status": "succeeded",
+   "started": "2026-12-24T13:35:46+00:00",
+   "build_seconds": 185,
+   "deployment_seconds": 200,
+   "steps_seconds": {
+    "prepare": 4,
+    "runtime": 1,
+    "fetch": 1,
+    "build": 185,
+    "assemble": 1,
+    "configure": 0,
+    "activate": 4,
+    "health": 3
+   },
+   "frontend_seconds": 6,
+   "compile_seconds": 179,
+   "app_crate_seconds": 176,
+   "rust_compile_cache": "1020 MB kept for the next build (limit 5 GB)"
+  },
+  {
+   "server": "t3.small",
+   "language": "rust",
+   "where": "server-cache",
+   "case": "change",
+   "run": 3,
+   "commit": "b3ce75b54a57",
+   "status": "succeeded",
+   "started": "2026-12-24T13:39:30+00:00",
+   "build_seconds": 184,
+   "deployment_seconds": 198,
+   "steps_seconds": {
+    "prepare": 4,
+    "runtime": 0,
+    "fetch": 1,
+    "build": 184,
+    "assemble": 1,
+    "configure": 0,
+    "activate": 4,
+    "health": 2
+   },
+   "frontend_seconds": 6,
+   "compile_seconds": 178,
+   "app_crate_seconds": 176,
+   "rust_compile_cache": "1020 MB kept for the next build (limit 5 GB)"
+  },
+  {
+   "server": "t3.small",
+   "language": "rust",
+   "where": "server-cache",
+   "case": "cold",
+   "run": 1,
+   "commit": "fb2ded20efcb",
+   "status": "succeeded",
+   "started": "2026-12-24T13:11:07+00:00",
+   "build_seconds": 604,
+   "deployment_seconds": 624,
+   "steps_seconds": {
+    "prepare": 5,
+    "runtime": 5,
+    "fetch": 1,
+    "build": 604,
+    "assemble": 1,
+    "configure": 0,
+    "activate": 4,
+    "health": 2
+   },
+   "frontend_seconds": 6,
+   "compile_seconds": 598,
+   "app_crate_seconds": 202,
+   "rust_compile_cache": "1020 MB kept for the next build (limit 5 GB)"
+  },
+  {
+   "server": "t3.small",
+   "language": "rust",
+   "where": "server-cache",
+   "case": "cold",
+   "run": 2,
+   "commit": "fb2ded20efcb",
+   "status": "succeeded",
+   "started": "2026-12-24T13:42:58+00:00",
+   "build_seconds": 604,
+   "deployment_seconds": 618,
+   "steps_seconds": {
+    "prepare": 5,
+    "runtime": 0,
+    "fetch": 1,
+    "build": 604,
+    "assemble": 1,
+    "configure": 0,
+    "activate": 4,
+    "health": 2
+   },
+   "frontend_seconds": 7,
+   "compile_seconds": 597,
+   "app_crate_seconds": 203,
+   "rust_compile_cache": "1021 MB kept for the next build (limit 5 GB)"
+  },
+  {
+   "server": "t3.small",
+   "language": "rust",
+   "where": "server-cache",
+   "case": "cold",
+   "run": 3,
+   "commit": "fb2ded20efcb",
+   "status": "succeeded",
+   "started": "2026-12-24T14:10:17+00:00",
+   "build_seconds": 659,
+   "deployment_seconds": 678,
+   "steps_seconds": {
+    "prepare": 7,
+    "runtime": 1,
+    "fetch": 1,
+    "build": 659,
+    "assemble": 2,
+    "configure": 0,
+    "activate": 3,
+    "health": 3
+   },
+   "frontend_seconds": 15,
+   "compile_seconds": 644,
+   "app_crate_seconds": 186,
+   "rust_compile_cache": "1020 MB kept for the next build (limit 5 GB)"
+  },
+  {
+   "server": "t3.small",
+   "language": "rust",
+   "where": "server-cache",
+   "case": "warm",
+   "run": 1,
+   "commit": "fb2ded20efcb",
+   "status": "succeeded",
+   "started": "2026-12-24T13:21:43+00:00",
+   "build_seconds": 183,
+   "deployment_seconds": 199,
+   "steps_seconds": {
+    "prepare": 5,
+    "runtime": 1,
+    "fetch": 1,
+    "build": 183,
+    "assemble": 2,
+    "configure": 0,
+    "activate": 3,
+    "health": 3
+   },
+   "frontend_seconds": 6,
+   "compile_seconds": 177,
+   "app_crate_seconds": 174,
+   "rust_compile_cache": "1020 MB kept for the next build (limit 5 GB)"
+  },
+  {
+   "server": "t3.small",
+   "language": "rust",
+   "where": "server-cache",
+   "case": "warm",
+   "run": 2,
+   "commit": "fb2ded20efcb",
+   "status": "succeeded",
+   "started": "2026-12-24T13:25:08+00:00",
+   "build_seconds": 180,
+   "deployment_seconds": 193,
+   "steps_seconds": {
+    "prepare": 4,
+    "runtime": 0,
+    "fetch": 1,
+    "build": 180,
+    "assemble": 1,
+    "configure": 0,
+    "activate": 3,
+    "health": 3
+   },
+   "frontend_seconds": 6,
+   "compile_seconds": 174,
+   "app_crate_seconds": 172,
+   "rust_compile_cache": "1020 MB kept for the next build (limit 5 GB)"
+  },
+  {
+   "server": "t3.small",
+   "language": "rust",
+   "where": "server-cache",
+   "case": "warm",
+   "run": 3,
+   "commit": "fb2ded20efcb",
+   "status": "succeeded",
+   "started": "2026-12-24T13:28:27+00:00",
+   "build_seconds": 185,
+   "deployment_seconds": 199,
+   "steps_seconds": {
+    "prepare": 5,
+    "runtime": 0,
+    "fetch": 1,
+    "build": 185,
+    "assemble": 1,
+    "configure": 0,
+    "activate": 3,
+    "health": 3
+   },
+   "frontend_seconds": 8,
+   "compile_seconds": 177,
+   "app_crate_seconds": 174,
+   "rust_compile_cache": "1020 MB kept for the next build (limit 5 GB)"
   },
   {
    "server": "t3.small",
@@ -1790,7 +2042,8 @@
     "health": 3
    },
    "frontend_seconds": 5,
-   "compile_seconds": 610
+   "compile_seconds": 610,
+   "app_crate_seconds": 206
   },
   {
    "server": "t3.small",
@@ -1814,7 +2067,8 @@
     "health": 3
    },
    "frontend_seconds": 5,
-   "compile_seconds": 619
+   "compile_seconds": 619,
+   "app_crate_seconds": 213
   },
   {
    "server": "t3.small",
@@ -1838,7 +2092,8 @@
     "health": 2
    },
    "frontend_seconds": 4,
-   "compile_seconds": 614
+   "compile_seconds": 614,
+   "app_crate_seconds": 205
   },
   {
    "server": "t3.small",
@@ -1862,7 +2117,8 @@
     "health": 3
    },
    "frontend_seconds": 7,
-   "compile_seconds": 628
+   "compile_seconds": 628,
+   "app_crate_seconds": 211
   },
   {
    "server": "t3.small",
@@ -1886,7 +2142,8 @@
     "health": 2
    },
    "frontend_seconds": 6,
-   "compile_seconds": 622
+   "compile_seconds": 622,
+   "app_crate_seconds": 209
   },
   {
    "server": "t3.small",
@@ -1910,7 +2167,8 @@
     "health": 3
    },
    "frontend_seconds": 7,
-   "compile_seconds": 626
+   "compile_seconds": 626,
+   "app_crate_seconds": 205
   },
   {
    "server": "t3.small",
@@ -1934,7 +2192,8 @@
     "health": 2
    },
    "frontend_seconds": 5,
-   "compile_seconds": 613
+   "compile_seconds": 613,
+   "app_crate_seconds": 206
   },
   {
    "server": "t3.small",
@@ -1958,7 +2217,8 @@
     "health": 2
    },
    "frontend_seconds": 5,
-   "compile_seconds": 611
+   "compile_seconds": 611,
+   "app_crate_seconds": 205
   },
   {
    "server": "t3.small",
@@ -1982,7 +2242,8 @@
     "health": 3
    },
    "frontend_seconds": 6,
-   "compile_seconds": 609
+   "compile_seconds": 609,
+   "app_crate_seconds": 206
   },
   {
    "server": "t3.xlarge",
@@ -2222,7 +2483,8 @@
     "health": 3
    },
    "frontend_seconds": 5,
-   "compile_seconds": 316
+   "compile_seconds": 316,
+   "app_crate_seconds": 123
   },
   {
    "server": "t3.xlarge",
@@ -2246,7 +2508,8 @@
     "health": 2
    },
    "frontend_seconds": 5,
-   "compile_seconds": 310
+   "compile_seconds": 310,
+   "app_crate_seconds": 120
   },
   {
    "server": "t3.xlarge",
@@ -2270,7 +2533,8 @@
     "health": 2
    },
    "frontend_seconds": 6,
-   "compile_seconds": 312
+   "compile_seconds": 312,
+   "app_crate_seconds": 120
   },
   {
    "server": "t3.xlarge",
@@ -2294,7 +2558,8 @@
     "health": 2
    },
    "frontend_seconds": 5,
-   "compile_seconds": 316
+   "compile_seconds": 316,
+   "app_crate_seconds": 120
   },
   {
    "server": "t3.xlarge",
@@ -2318,7 +2583,8 @@
     "health": 3
    },
    "frontend_seconds": 7,
-   "compile_seconds": 317
+   "compile_seconds": 317,
+   "app_crate_seconds": 120
   },
   {
    "server": "t3.xlarge",
@@ -2342,7 +2608,8 @@
     "health": 3
    },
    "frontend_seconds": 6,
-   "compile_seconds": 315
+   "compile_seconds": 315,
+   "app_crate_seconds": 122
   },
   {
    "server": "t3.xlarge",
@@ -2366,7 +2633,8 @@
     "health": 3
    },
    "frontend_seconds": 5,
-   "compile_seconds": 310
+   "compile_seconds": 310,
+   "app_crate_seconds": 120
   },
   {
    "server": "t3.xlarge",
@@ -2390,7 +2658,8 @@
     "health": 2
    },
    "frontend_seconds": 5,
-   "compile_seconds": 313
+   "compile_seconds": 313,
+   "app_crate_seconds": 121
   },
   {
    "server": "t3.xlarge",
@@ -2414,7 +2683,8 @@
     "health": 3
    },
    "frontend_seconds": 5,
-   "compile_seconds": 318
+   "compile_seconds": 318,
+   "app_crate_seconds": 124
   }
  ]
 }

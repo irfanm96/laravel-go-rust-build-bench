@@ -48,3 +48,6 @@ Medians, build step in seconds (* one run):
   deployments, so a warm build took as long as a cold one.
 - Go built faster on the servers once anything was cached; a CodeBuild build always included sending the code,
   starting a builder and copying the result back.
+- Follow-up (24 December): with a compile cache kept on the server, Rust on a t3.small took 183 s warm and 184 s after a
+  small change (616 and 618 s without it). Most of what is left is the application's own crate, which the release profile
+  (`lto = "thin"`, `codegen-units = 1`) compiles on one thread.
